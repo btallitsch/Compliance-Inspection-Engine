@@ -1,0 +1,130 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.row:last-child { border-bottom: none; }
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.nameBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.location {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.category {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.2rem 0.45rem;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.cat_safety     { background: color-mix(in srgb, #60a5fa 12%, transparent); color: #60a5fa; }
+.cat_environmental { background: color-mix(in srgb, #34d399 12%, transparent); color: #34d399; }
+.cat_equipment  { background: color-mix(in srgb, #f59e0b 12%, transparent); color: #f59e0b; }
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.barWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.barTrack {
+  width: 80px;
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s;
+}
+
+.barFill.critical { background: var(--danger); }
+.barFill.warning  { background: var(--warning); }
+.barFill.moderate { background: #f59e0b; }
+.barFill.good     { background: var(--success); }
+
+.pct {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 2.5ch;
+  text-align: right;
+}
+
+.pct.critical { color: var(--danger); }
+.pct.warning  { color: var(--warning); }
+.pct.moderate { color: #f59e0b; }
+.pct.good     { color: var(--success); }
+
+.riskBadge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  padding: 0.2rem 0.45rem;
+  border-radius: 3px;
+}
+
+.riskBadge.critical { background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); }
+.riskBadge.warning  { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); }
+.riskBadge.moderate { background: color-mix(in srgb, #f59e0b 12%, transparent); color: #f59e0b; }
+.riskBadge.good     { background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); }
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.lastSeen { color: var(--text-muted); opacity: 0.7; }
+
+@media (max-width: 640px) {
+  .barWrap { display: none; }
+  .meta { display: none; }
+}
